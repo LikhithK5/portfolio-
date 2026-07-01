@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Likhith D Kunder — Documentary Scriptwriter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:       #17140f;
+  --ink2:      #2a251d;
+  --paper:     #f2efe6;
+  --paper2:    #e8e1cf;
+  --paper3:    #fffdf8;
+  --red:       #b3261e;
+  --red2:      #8a1c16;
+  --smoke:     #6f695c;
+  --rule:      rgba(23,20,15,0.14);
+  --rule-soft: rgba(23,20,15,0.08);
+  --display:   'Playfair Display', Georgia, serif;
+  --mono:      'DM Mono', 'Courier New', monospace;
+  --sans:      'Inter', system-ui, sans-serif;
+  --ease:      cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 17px; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+::selection { background: var(--red); color: #fff; }
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--paper); }
+::-webkit-scrollbar-thumb { background: var(--red); }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes slideUp {
+  from { transform: translateY(105%); }
+  to   { transform: translateY(0); }
+}
+@keyframes pulse-red {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(179,38,30,0.35); }
+  50% { box-shadow: 0 0 0 6px rgba(179,38,30,0); }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@keyframes stampIn {
+  from { opacity: 0; transform: rotate(-8deg) scale(0.85); }
+  to   { opacity: 1; transform: rotate(-8deg) scale(1); }
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 200;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 4rem;
+  border-bottom: 1px solid transparent;
+  transition: all 0.4s var(--ease);
+}
+nav.scrolled {
+  background: rgba(242,239,230,0.92);
+  backdrop-filter: blur(20px);
+  border-bottom-color: var(--rule);
+}
+.nav-mark {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.nav-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--red);
+  animation: pulse-red 2s infinite;
+  flex-shrink: 0;
+}
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+}
+.nav-links a {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(23,20,15,0.45);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--ink); }
+
+/* HERO */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 4rem 5rem;
+  position: relative;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 70% 40%, rgba(179,38,30,0.07) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 80% at 10% 80%, rgba(179,38,30,0.05) 0%, transparent 60%);
+  pointer-events: none;
+}
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(23,20,15,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23,20,15,0.035) 1px, transparent 1px);
+  background-size: 80px 80px;
+  pointer-events: none;
+}
+.hero-eyebrow {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--red2);
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fadeIn 0.5s ease forwards 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+.hero-eyebrow::before {
+  content: '';
+  display: block;
+  width: 2rem; height: 1px;
+  background: var(--red2);
+}
+.hero-name {
+  font-family: var(--display);
+  font-size: clamp(3.8rem, 8.5vw, 8rem);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 0.2em;
+}
+.hero-name .line { overflow: hidden; display: block; }
+.hero-name .line span { display: block; transform: translateY(105%); }
+.hero-name .line:nth-child(1) span { animation: slideUp 0.75s var(--ease) forwards 0.45s; }
+.hero-name .line:nth-child(2) span { animation: slideUp 0.75s var(--ease) forwards 0.58s; }
+.hero-name em { font-style: italic; color: var(--red); }
+.hero-tagline {
+  font-family: var(--display);
+  font-size: clamp(1rem, 2.2vw, 1.5rem);
+  font-style: italic;
+  font-weight: 400;
+  color: rgba(23,20,15,0.6);
+  margin-bottom: 3rem;
+  max-width: 55ch;
+  opacity: 0;
+  animation: fadeUp 0.7s var(--ease) forwards 0.85s;
+}
+.hero-actions {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.7s var(--ease) forwards 1s;
+}
+.btn-primary {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--paper);
+  background: var(--ink);
+  padding: 0.95rem 2.2rem;
+  text-decoration: none;
+  display: inline-block;
+  transition: all 0.3s var(--ease);
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--red);
+  transform: translateX(-101%);
+  transition: transform 0.35s var(--ease);
+  z-index: 0;
+}
+.btn-primary span { position: relative; z-index: 1; transition: color 0.35s; }
+.btn-primary:hover::after { transform: translateX(0); }
+.btn-primary:hover span { color: #fff; }
+.btn-ghost {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(23,20,15,0.55);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(23,20,15,0.25);
+  padding-bottom: 2px;
+  transition: all 0.25s;
+}
+.btn-ghost:hover { color: var(--ink); border-bottom-color: var(--ink); }
+.hero-stats {
+  position: absolute;
+  right: 4rem; bottom: 5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  align-items: flex-end;
+  opacity: 0;
+  animation: fadeIn 0.6s ease forwards 1.2s;
+}
+.hero-stat-num {
+  font-family: var(--display);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1;
+  text-align: right;
+}
+.hero-stat-label {
+  font-family: var(--mono);
+  font-size: 0.52rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--smoke);
+  text-align: right;
+  margin-top: 0.15rem;
+}
+
+/* PRESS STAMP - signature element */
+.press-stamp {
+  position: absolute;
+  top: 7.5rem; right: 4.5rem;
+  width: 108px; height: 108px;
+  border: 2px solid var(--red);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-10deg);
+  opacity: 0;
+  animation: stampIn 0.6s var(--ease) forwards 1.3s;
+  pointer-events: none;
+}
+.press-stamp::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px solid var(--red);
+  border-radius: 50%;
+}
+.press-stamp-text {
+  font-family: var(--mono);
+  font-size: 0.5rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--red);
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* TICKER */
+.ticker {
+  overflow: hidden;
+  background: var(--red);
+  padding: 0.7rem 0;
+  user-select: none;
+}
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+}
+.ticker-item {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.8);
+  padding: 0 2.5rem;
+  white-space: nowrap;
+}
+.ticker-sep { color: rgba(255,255,255,0.4); padding: 0 0.3rem; }
+
+/* SECTION WRAP */
+.wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 6rem 4rem;
+}
+.sec-head {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  margin-bottom: 3.5rem;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.sec-head.in { opacity: 1; transform: translateY(0); }
+.sec-eyebrow {
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--red2);
+  white-space: nowrap;
+}
+.sec-rule {
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+}
+
+/* ABOUT */
+#about { border-top: 1px solid var(--rule); }
+.about-layout {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 6rem;
+  align-items: start;
+}
+.about-pull {
+  font-family: var(--display);
+  font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--ink);
+  margin-bottom: 2rem;
+  border-left: 2px solid var(--red);
+  padding-left: 1.5rem;
+}
+.about-body p {
+  font-size: 0.95rem;
+  color: rgba(23,20,15,0.68);
+  line-height: 1.85;
+  margin-bottom: 1.1rem;
+}
+.about-body strong { color: var(--ink); font-weight: 500; }
+.sidebar-group {
+  margin-bottom: 2.2rem;
+  padding-bottom: 2.2rem;
+  border-bottom: 1px solid var(--rule);
+}
+.sidebar-group:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.sidebar-label {
+  font-family: var(--mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--red2);
+  margin-bottom: 1rem;
+}
+.sidebar-list { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; }
+.sidebar-list li {
+  font-size: 0.88rem;
+  color: rgba(23,20,15,0.62);
+  line-height: 1.5;
+  padding-left: 0.9rem;
+  position: relative;
+  transition: color 0.2s;
+}
+.sidebar-list li:hover { color: var(--ink); }
+.sidebar-list li::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0.55em;
+  width: 4px; height: 1px;
+  background: var(--red2);
+}
+.sidebar-list a { color: inherit; text-decoration: none; transition: color 0.2s; }
+.sidebar-list a:hover { color: var(--ink); }
+
+/* SCRIPTS SECTION */
+#work { background: var(--paper2); color: var(--ink); }
+#work .sec-eyebrow { color: var(--red2); }
+#work .sec-rule { background: var(--rule); }
+
+.filter-row {
+  display: flex;
+  gap: 0.4rem;
+  margin-bottom: 2.5rem;
+  flex-wrap: wrap;
+}
+.f-btn {
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--smoke);
+  background: transparent;
+  border: 1px solid var(--rule);
+  padding: 0.55rem 1.1rem;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+.f-btn:hover { color: var(--ink); border-color: var(--ink); }
+.f-btn.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+.script-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+}
+.script-card {
+  background: var(--paper3);
+  padding: 2.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s;
+}
+.script-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 3px;
+  background: var(--red);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s var(--ease);
+}
+.script-card:hover::before { transform: scaleX(1); }
+.script-card:hover { background: var(--paper2); }
+.script-card.hidden { display: none; }
+.sc-cat {
+  font-family: var(--mono);
+  font-size: 0.52rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--red2);
+}
+.sc-num {
+  position: absolute;
+  top: 2.2rem; right: 2.2rem;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: rgba(23,20,15,0.15);
+  font-weight: 500;
+}
+.sc-title {
+  font-family: var(--display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.25;
+  flex-grow: 1;
+}
+.sc-desc {
+  font-size: 0.83rem;
+  color: var(--smoke);
+  line-height: 1.7;
+}
+.sc-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+  margin-top: auto;
+}
+.sc-meta {
+  font-family: var(--mono);
+  font-size: 0.52rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(23,20,15,0.35);
+}
+.sc-link {
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--red2);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  transition: gap 0.2s, color 0.2s;
+}
+.sc-link:hover { color: var(--ink); gap: 0.55rem; }
+
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  margin: 3rem 0 0;
+}
+.stat-cell {
+  padding: 2rem;
+  text-align: center;
+  border-right: 1px solid var(--rule);
+  transition: background 0.3s;
+}
+.stat-cell:last-child { border-right: none; }
+.stat-cell:hover { background: var(--paper3); }
+.stat-big {
+  font-family: var(--display);
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1;
+  margin-bottom: 0.4rem;
+}
+.stat-cell:hover .stat-big { color: var(--red2); }
+.stat-lbl {
+  font-family: var(--mono);
+  font-size: 0.52rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--smoke);
+}
+
+.collab {
+  margin-top: 3rem;
+  border: 1px solid var(--rule);
+  padding: 2.5rem;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2rem;
+  align-items: start;
+  background: var(--paper3);
+  transition: border-color 0.3s;
+}
+.collab:hover { border-color: var(--red2); }
+.collab-eyebrow {
+  font-family: var(--mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--red2);
+  margin-bottom: 0.5rem;
+}
+.collab-name {
+  font-family: var(--display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.6rem;
+}
+.collab-name em { font-style: italic; }
+.collab-desc {
+  font-size: 0.88rem;
+  color: var(--smoke);
+  line-height: 1.75;
+  max-width: 55ch;
+}
+.collab-count { text-align: right; }
+.collab-num {
+  font-family: var(--display);
+  font-size: 3rem;
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 1;
+  transition: color 0.3s;
+}
+.collab:hover .collab-num { color: var(--red2); }
+.collab-num-lbl {
+  font-family: var(--mono);
+  font-size: 0.52rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--smoke);
+  margin-top: 0.3rem;
+}
+
+/* PROCESS */
+#process { border-top: 1px solid var(--rule); }
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+}
+.process-cell {
+  background: var(--paper3);
+  padding: 2.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  transition: background 0.3s;
+}
+.process-cell:hover { background: var(--paper2); }
+.pc-num {
+  font-family: var(--mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.18em;
+  color: var(--red2);
+}
+.pc-title {
+  font-family: var(--display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.3;
+}
+.pc-text {
+  font-size: 0.83rem;
+  color: rgba(23,20,15,0.58);
+  line-height: 1.75;
+}
+
+/* EXPERIENCE */
+#experience { border-top: 1px solid var(--rule); }
+.exp-row {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  gap: 3rem;
+  padding: 2.5rem 0;
+  border-bottom: 1px solid var(--rule);
+  transition: all 0.3s var(--ease);
+  position: relative;
+}
+.exp-row::before {
+  content: '';
+  position: absolute;
+  left: -4rem; top: 0;
+  width: 3px; height: 0;
+  background: var(--red);
+  transition: height 0.4s var(--ease);
+}
+.exp-row:hover::before { height: 100%; }
+.exp-row:first-child { border-top: 1px solid var(--rule); }
+.exp-period {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  color: var(--smoke);
+  padding-top: 0.1rem;
+}
+.exp-role {
+  font-family: var(--display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.2rem;
+}
+.exp-org {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--red2);
+  margin-bottom: 0.9rem;
+}
+.exp-pts { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+.exp-pts li {
+  font-size: 0.88rem;
+  color: rgba(23,20,15,0.58);
+  line-height: 1.65;
+  padding-left: 1rem;
+  position: relative;
+  transition: color 0.2s;
+}
+.exp-pts li:hover { color: var(--ink); }
+.exp-pts li::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0.6em;
+  width: 5px; height: 1px;
+  background: var(--smoke);
+  transition: background 0.2s;
+}
+.exp-pts li:hover::before { background: var(--red); }
+
+/* CONTACT */
+#contact-section {
+  background: var(--paper2);
+  border-top: 4px solid var(--red);
+  color: var(--ink);
+}
+#contact-section .sec-eyebrow { color: var(--red2); }
+#contact-section .sec-rule { background: var(--rule); }
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  align-items: start;
+}
+.contact-head {
+  font-family: var(--display);
+  font-size: clamp(2.2rem, 4.5vw, 3.5rem);
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--ink);
+  margin-bottom: 1rem;
+}
+.contact-head em { font-style: italic; color: var(--red2); }
+.contact-sub {
+  font-size: 0.9rem;
+  color: var(--smoke);
+  line-height: 1.8;
+  margin-bottom: 2rem;
+  font-style: italic;
+}
+.for-label {
+  font-family: var(--mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--red2);
+  margin-bottom: 0.75rem;
+}
+.for-list { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+.for-list li {
+  font-size: 0.88rem;
+  color: var(--smoke);
+  padding-left: 1rem;
+  position: relative;
+  transition: color 0.2s;
+}
+.for-list li:hover { color: var(--ink); }
+.for-list li::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0.6em;
+  width: 5px; height: 1px;
+  background: var(--red2);
+}
+
+.form-group { margin-bottom: 1.1rem; }
+.form-group label {
+  font-family: var(--mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--smoke);
+  display: block;
+  margin-bottom: 0.35rem;
+  transition: color 0.2s;
+}
+.form-group:focus-within label { color: var(--ink); }
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  background: var(--paper3);
+  border: 1px solid rgba(23,20,15,0.16);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  padding: 0.8rem 1rem;
+  outline: none;
+  border-radius: 0;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--red2);
+  box-shadow: 0 0 0 3px rgba(138,28,22,0.08);
+}
+.form-group textarea { min-height: 6rem; resize: vertical; }
+.form-group select {
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236f695c' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-color: var(--paper3);
+  padding-right: 2.5rem;
+}
+.form-submit {
+  width: 100%;
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--paper);
+  background: var(--ink);
+  border: none;
+  padding: 1rem 2rem;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.form-submit:hover { background: var(--red2); }
+.form-submit:disabled { opacity: 0.5; cursor: not-allowed; }
+.form-msg {
+  display: none;
+  font-size: 0.9rem;
+  padding: 1.2rem;
+  border: 1px solid var(--rule);
+  margin-top: 0.5rem;
+  line-height: 1.6;
+  font-style: italic;
+  color: var(--ink);
+  background: var(--paper3);
+}
+.form-msg.show { display: block; }
+.form-msg.error { border-color: rgba(138,28,22,0.35); color: var(--red2); }
+
+.c-links { border-top: 1px solid var(--rule); margin-top: 1.5rem; }
+.c-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--rule);
+  text-decoration: none;
+  transition: padding-left 0.3s var(--ease);
+}
+.c-link:hover { padding-left: 0.5rem; }
+.c-link-lbl {
+  font-family: var(--mono);
+  font-size: 0.52rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--smoke);
+  margin-bottom: 0.15rem;
+}
+.c-link-val {
+  font-size: 0.93rem;
+  color: var(--ink);
+  transition: color 0.2s;
+}
+.c-link:hover .c-link-val { color: var(--red2); }
+.c-arrow { color: var(--red2); transition: transform 0.3s var(--ease); }
+.c-link:hover .c-arrow { transform: translateX(4px); }
+
+footer {
+  background: var(--ink);
+  border-top: 1px solid rgba(242,239,230,0.1);
+  padding: 2rem 4rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.f-copy {
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  color: rgba(242,239,230,0.25);
+}
+.f-links { display: flex; gap: 2rem; align-items: center; }
+.f-link {
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(242,239,230,0.3);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.f-link:hover { color: var(--paper); }
+.f-vcf {
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(242,239,230,0.3);
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: color 0.2s;
+  padding: 0;
+}
+.f-vcf:hover { color: var(--red); }
+.f-tag {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 0.88rem;
+  color: rgba(242,239,230,0.25);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.in { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 960px) {
+  nav { padding: 1rem 2rem; }
+  #hero { padding: 0 2rem 4rem; }
+  .wrap { padding: 4rem 2rem; }
+  .about-layout { grid-template-columns: 1fr; gap: 3rem; }
+  .script-grid { grid-template-columns: repeat(2, 1fr); }
+  .process-grid { grid-template-columns: 1fr 1fr; }
+  .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .stats-row { grid-template-columns: repeat(2, 1fr); }
+  footer { flex-direction: column; text-align: center; padding: 1.5rem 2rem; }
+  .hero-stats { display: none; }
+  .press-stamp { display: none; }
+  .collab { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .nav-links { display: none; }
+  nav { justify-content: center; }
+  .script-grid { grid-template-columns: 1fr; }
+  .process-grid { grid-template-columns: 1fr; }
+  .exp-row { grid-template-columns: 1fr; gap: 0.5rem; }
+}
+</style>
+</head>
+<body>
+
+<nav id="main-nav">
+  <a href="#hero" class="nav-mark">
+    <span class="nav-dot"></span>
+    Likhith D Kunder
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Scripts</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="press-stamp"><div class="press-stamp-text">Verified<br>&mdash;<br>On Record</div></div>
+  <p class="hero-eyebrow">Documentary Scriptwriter &nbsp; India, Remote Worldwide</p>
+  <h1 class="hero-name">
+    <span class="line"><span>Stories that</span></span>
+    <span class="line"><span>hold <em>attention.</em></span></span>
+  </h1>
+  <p class="hero-tagline">Research-driven scripts for YouTube documentaries on geopolitics, banking fraud, internet culture, and the systems no one questions until they collapse.</p>
+  <div class="hero-actions">
+    <a href="#work" class="btn-primary"><span>Read the Scripts</span></a>
+    <a href="mailto:likhith200315@gmail.com" class="btn-ghost">Get in touch</a>
+  </div>
+  <div class="hero-stats">
+    <div>
+      <div class="hero-stat-num">60+</div>
+      <div class="hero-stat-label">Scripts delivered</div>
+    </div>
+    <div>
+      <div class="hero-stat-num">8+</div>
+      <div class="hero-stat-label">Months active</div>
+    </div>
+    <div>
+      <div class="hero-stat-num">7</div>
+      <div class="hero-stat-label">Content categories</div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="ticker-item">Documentary Scripts</span><span class="ticker-sep">/</span>
+    <span class="ticker-item">Geopolitics</span><span class="ticker-sep">/</span>
+    <span class="ticker-item">Investigative Journalism</span><span class="ticker-sep">/</span>
+    <span class="ticker-item">Banking Fraud</span><span class="ticker-sep">/</span>
+    <span class="ticker-item">Internet Culture</span><span class="ticker-sep">/</span>
+    <span class="ticker-item">Personal Essay</span><span class="ticker-sep">/</span>
+    <span class="ticker-item">Video Essays</span><span class="ticker-sep">/</span>
+    <span class="ticker-item">Long-Form Narrative</span><span class="ticker-sep">/</span>
+    <span class="ticker-item">Research-Led Storytelling</span><span class="ticker-sep">/</span>
+    <span class="ticker-item">YouTube Creators</span><span class="ticker-sep">/</span>
+    <span class="ticker-item">Documentary Scripts</span><span class="ticker-sep">/</span>
+    <span class="ticker-item">Geopolitics</span><span class="ticker-sep">/</span>
+    <span class="ticker-item">Investigative Journalism</span><span class="ticker-sep">/</span>
+    <span class="ticker-item">Banking Fraud</span><span class="ticker-sep">/</span>
+    <span class="ticker-item">Internet Culture</span><span class="ticker-sep">/</span>
+    <span class="ticker-item">Personal Essay</span><span class="ticker-sep">/</span>
+    <span class="ticker-item">Video Essays</span><span class="ticker-sep">/</span>
+    <span class="ticker-item">Long-Form Narrative</span><span class="ticker-sep">/</span>
+    <span class="ticker-item">Research-Led Storytelling</span><span class="ticker-sep">/</span>
+    <span class="ticker-item">YouTube Creators</span><span class="ticker-sep">/</span>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-eyebrow">About</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="about-layout reveal">
+      <div>
+        <p class="about-pull">"The story is always inside the material. My job is to find it and make the audience feel it before they understand it."</p>
+        <div class="about-body">
+          <p>I am a freelance <strong>documentary scriptwriter</strong> specialising in investigative long-form video. My work sits at the intersection of primary research, systems thinking, and narrative structure built for retention, not just comprehension.</p>
+          <p>I have written on Sri Lanka's debt crisis, a 590 crore rupee banking fraud, India's LPG supply chain, semiconductor geopolitics, and the racial anxiety behind one of America's fastest-growing suburbs. If there is a system failing, a power shifting, or a real story buried in a government report, I find the angle that makes someone stay.</p>
+          <p>I also write <strong>personal essay scripts</strong> for creators building audiences around lived experience. Confessional, specific, and deliberately unpolished where polish would cost authenticity.</p>
+        </div>
+      </div>
+      <div>
+        <div class="sidebar-group">
+          <div class="sidebar-label">Best For</div>
+          <ul class="sidebar-list">
+            <li>Documentary and video essay channels</li>
+            <li>Geopolitics and economics creators</li>
+            <li>Investigative, scam, and finance content</li>
+            <li>Internet culture and ARG breakdowns</li>
+            <li>Personal growth and authentic storytelling</li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <div class="sidebar-label">Services</div>
+          <ul class="sidebar-list">
+            <li>YouTube Documentary Scripts</li>
+            <li>Personal Essay Scripts</li>
+            <li>Investigative and News Writing</li>
+            <li>Short-Form Reel Scripts</li>
+            <li>Podcast and Interview Scripts</li>
+            <li>Blog and Long-Form Essays</li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <div class="sidebar-label">Connect</div>
+          <ul class="sidebar-list">
+            <li><a href="https://www.linkedin.com/in/likhith-kunder-91022a406" target="_blank" rel="noopener">LinkedIn Profile</a></li>
+            <li><a href="mailto:likhith200315@gmail.com">likhith200315@gmail.com</a></li>
+            <li><a href="tel:+919019103254">+91 90191 03254</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-eyebrow">Featured Scripts</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="filter-row reveal">
+      <button class="f-btn active" data-filter="all">All</button>
+      <button class="f-btn" data-filter="geopolitics">Geopolitics</button>
+      <button class="f-btn" data-filter="investigative">Investigative</button>
+      <button class="f-btn" data-filter="documentary">Documentary</button>
+      <button class="f-btn" data-filter="personal">Personal Essay</button>
+      <button class="f-btn" data-filter="biography">Biography</button>
+      <button class="f-btn" data-filter="business">Business</button>
+    </div>
+    <div class="script-grid reveal" id="script-grid">
+
+      <div class="script-card" data-category="geopolitics documentary">
+        <span class="sc-cat">Geopolitics</span>
+        <span class="sc-num">01</span>
+        <div class="sc-title">The Indian Ocean's $50 Billion Trap</div>
+        <div class="sc-desc">How Sri Lanka's debt crisis became the frontline of China and India's battle for control of the Indian Ocean. Debt-trap dynamics, port strategy, regional power shifts.</div>
+        <div class="sc-foot">
+          <span class="sc-meta">7,200 words</span>
+          <a class="sc-link" href="https://drive.google.com/file/d/1R0tQJaLFXetGmIhN32o9UlX9P3KNSUJ2/view?usp=sharing" target="_blank" rel="noopener">Read &#8594;</a>
+        </div>
+      </div>
+
+      <div class="script-card" data-category="investigative">
+        <span class="sc-cat">Finance and Fraud</span>
+        <span class="sc-num">02</span>
+        <div class="sc-title">The IDFC First Family Scam</div>
+        <div class="sc-desc">Inside a 590 crore rupee banking fraud involving government funds and internal bank officials. Full source documentation, narrative built around institutional failure and human culpability.</div>
+        <div class="sc-foot">
+          <span class="sc-meta">6,800 words</span>
+          <a class="sc-link" href="https://drive.google.com/file/d/14EAXOMFD4hCbfFvT-L39G37wJEgOp-kO/view?usp=sharing" target="_blank" rel="noopener">Read &#8594;</a>
+        </div>
+      </div>
+
+      <div class="script-card" data-category="investigative">
+        <span class="sc-cat">Immigration</span>
+        <span class="sc-num">03</span>
+        <div class="sc-title">Frisco, Texas: The 'Indian' City Causing Anxiety</div>
+        <div class="sc-desc">Named one of America's safest cities two years running. So why are people showing up to city council meetings in Punisher masks? On racial anxiety, demographic shift, and the question America keeps avoiding.</div>
+        <div class="sc-foot">
+          <span class="sc-meta">5,400 words</span>
+          <a class="sc-link" href="https://docs.google.com/document/d/1p3vRm1J1ryMD0csIA6ukDuJ02W4yMcffJncKSWr2bBg/edit?usp=sharing" target="_blank" rel="noopener">Read &#8594;</a>
+        </div>
+      </div>
+
+      <div class="script-card" data-category="documentary">
+        <span class="sc-cat">Mystery / ARG</span>
+        <span class="sc-num">04</span>
+        <div class="sc-title">The Night That Never Ended: The Sun Vanished</div>
+        <div class="sc-desc">A production-ready script with visual direction and SFX cue notes. Deep lore breakdown of one of the internet's most acclaimed ARG series. Same research depth, completely different emotional register.</div>
+        <div class="sc-foot">
+          <span class="sc-meta">4,200 words</span>
+          <a class="sc-link" href="https://docs.google.com/document/d/1-im5RK4_h_kfGRGT2oeZpc9AHo17aCqy_zSuVI-_xH8/edit?usp=sharing" target="_blank" rel="noopener">Read &#8594;</a>
+        </div>
+      </div>
+
+      <div class="script-card" data-category="geopolitics documentary">
+        <span class="sc-cat">Geopolitics / History</span>
+        <span class="sc-num">05</span>
+        <div class="sc-title">India's Quiet Global Integration</div>
+        <div class="sc-desc">Churchill called India the jewel of the British Empire. Today the building where he planned the Second World War is owned by an Indian company. Tracing how India has been quietly buying back the world.</div>
+        <div class="sc-foot">
+          <span class="sc-meta">6,100 words</span>
+          <a class="sc-link" href="https://docs.google.com/document/d/1c_81ASiIsQCUSpVr-qxkLXaWP3zxTaxO/edit?usp=sharing" target="_blank" rel="noopener">Read &#8594;</a>
+        </div>
+      </div>
+
+      <div class="script-card" data-category="personal">
+        <span class="sc-cat">Personal Essay</span>
+        <span class="sc-num">06</span>
+        <div class="sc-title">Why I Kept Deleting My Videos</div>
+        <div class="sc-desc">On accent insecurity and the version of yourself you keep erasing before anyone else gets to see it. Built from real creator experience. Confessional, specific, deliberately unpolished.</div>
+        <div class="sc-foot">
+          <span class="sc-meta">3,800 words</span>
+          <a class="sc-link" href="#contact" onclick="document.querySelector('#contact').scrollIntoView({behavior:'smooth'}); return false;">Request Access &#8594;</a>
+        </div>
+      </div>
+
+      <div class="script-card" data-category="investigative biography">
+        <span class="sc-cat">Biography / Investigative</span>
+        <span class="sc-num">07</span>
+        <div class="sc-title">The Controversial Downfall of Nika Diwa</div>
+        <div class="sc-desc">A deep dive into one of the internet's most debated creator controversies. The rise, the cracks, and the collapse of a public persona under public scrutiny.</div>
+        <div class="sc-foot">
+          <span class="sc-meta">Long-form</span>
+          <a class="sc-link" href="https://docs.google.com/document/d/1NRcbxI87juXsa8mhYW8LW43Dz310xVf_tC_zbxWKZ9o/edit?usp=sharing" target="_blank" rel="noopener">Read &#8594;</a>
+        </div>
+      </div>
+
+      <div class="script-card" data-category="business documentary">
+        <span class="sc-cat">Business / Finance</span>
+        <span class="sc-num">08</span>
+        <div class="sc-title">The Prettiest Bubble Ever Built</div>
+        <div class="sc-desc">A story about the aesthetics of financial collapse. How the most visually compelling ventures also tend to be the most catastrophically hollow ones. Polished to client specification.</div>
+        <div class="sc-foot">
+          <span class="sc-meta">Long-form</span>
+          <a class="sc-link" href="https://docs.google.com/document/d/1FFTVHVa0sJgNQGGDMEUNCjd401lmx2ycFZgeB_G0YO0/edit?usp=sharing" target="_blank" rel="noopener">Read &#8594;</a>
+        </div>
+      </div>
+
+      <div class="script-card" data-category="biography investigative">
+        <span class="sc-cat">True Crime / Biography</span>
+        <span class="sc-num">09</span>
+        <div class="sc-title">Ted Bundy</div>
+        <div class="sc-desc">Not another retelling. A script structured around the question the standard narrative never answers: how did the mask work so well, for so long, for so many people who should have known better?</div>
+        <div class="sc-foot">
+          <span class="sc-meta">Long-form</span>
+          <a class="sc-link" href="https://docs.google.com/document/d/1TcJWmRlVMgQ1sgzwEyVHbNj_6Hm_MYsBuAL_77bFcrw/edit?usp=sharing" target="_blank" rel="noopener">Read &#8594;</a>
+        </div>
+      </div>
+
+      <div class="script-card" data-category="business documentary">
+        <span class="sc-cat">Business History</span>
+        <span class="sc-num">10</span>
+        <div class="sc-title">The Story of Coca-Cola</div>
+        <div class="sc-desc">From a pharmacist's patent medicine to the most recognized brand on earth. The marketing genius, cultural capture, and geopolitical reach behind the world's most ubiquitous product.</div>
+        <div class="sc-foot">
+          <span class="sc-meta">Long-form</span>
+          <a class="sc-link" href="https://docs.google.com/document/d/1Vi66cp_Tyznu6cbE3cZP1ZBpUNfcxXGUAtxthmGdW3U/edit?usp=sharing" target="_blank" rel="noopener">Read &#8594;</a>
+        </div>
+      </div>
+
+      <div class="script-card" data-category="personal business">
+        <span class="sc-cat">Personal Essay / Strategy</span>
+        <span class="sc-num">11</span>
+        <div class="sc-title">The Art of Becoming Unavoidable</div>
+        <div class="sc-desc">On building a presence so distinct that ignoring it becomes the harder choice. Part personal essay, part strategic framework for creators who are tired of chasing the algorithm.</div>
+        <div class="sc-foot">
+          <span class="sc-meta">Long-form</span>
+          <a class="sc-link" href="https://docs.google.com/document/d/1GbcLHIsS3kRjmGtX4Do1F-nRtSLudvMBC_MNAC9hMjU/edit?usp=sharing" target="_blank" rel="noopener">Read &#8594;</a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="stats-row reveal">
+      <div class="stat-cell">
+        <div class="stat-big">60+</div>
+        <div class="stat-lbl">Scripts Written</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-big">7</div>
+        <div class="stat-lbl">Categories</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-big">8+</div>
+        <div class="stat-lbl">Months Active</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-big">Deep</div>
+        <div class="stat-lbl">Research Standard</div>
+      </div>
+    </div>
+
+    <div class="collab reveal">
+      <div>
+        <div class="collab-eyebrow">Ongoing Collaboration</div>
+        <div class="collab-name">No <em>Guidebook</em></div>
+        <div class="collab-desc">An active scriptwriting partnership for a personal growth YouTube channel. Every script is built from the creator's real experiences: four months unemployed, a newborn at home, accent insecurity, the slow process of showing up anyway. Eight scripts delivered and counting.</div>
+      </div>
+      <div class="collab-count">
+        <div class="collab-num">8+</div>
+        <div class="collab-num-lbl">Scripts Delivered</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-eyebrow">How I Work</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="process-grid reveal">
+      <div class="process-cell">
+        <div class="pc-num">01</div>
+        <div class="pc-title">Research before everything</div>
+        <div class="pc-text">Government reports, academic papers, financial filings, not just Wikipedia. Every claim is traceable. The script's authority comes from the research, not the narration style.</div>
+      </div>
+      <div class="process-cell">
+        <div class="pc-num">02</div>
+        <div class="pc-title">Thesis before draft</div>
+        <div class="pc-text">A documentary is not a summary of a topic. It is an argument about one. Before writing a word, I identify the central tension that makes an audience feel the stakes personally.</div>
+      </div>
+      <div class="process-cell">
+        <div class="pc-num">03</div>
+        <div class="pc-title">Structure built for retention</div>
+        <div class="pc-text">Good hooks. Escalating stakes. Deliberate pacing. Every section earns the next. The goal is a script where the editor has to fight the urge to keep watching while cutting.</div>
+      </div>
+      <div class="process-cell">
+        <div class="pc-num">04</div>
+        <div class="pc-title">Voice that matches the creator</div>
+        <div class="pc-text">I do not have a house style I impose on every client. I study how you talk, what you have published, and what your audience expects. Then I write in that register, better.</div>
+      </div>
+      <div class="process-cell">
+        <div class="pc-num">05</div>
+        <div class="pc-title">Revisions until it is right</div>
+        <div class="pc-text">Scripts go through multiple drafts. I am not protective of my first instincts. I am protective of the final result. Feedback is fuel, not friction.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-eyebrow">Experience</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="reveal">
+      <div class="exp-row">
+        <div class="exp-period">Jan 2026 — Present</div>
+        <div>
+          <div class="exp-role">Scriptwriter, No Guidebook</div>
+          <div class="exp-org">YouTube Personal Growth Channel</div>
+          <ul class="exp-pts">
+            <li>Writing all scripts for an active personal essay YouTube channel, 8+ scripts and ongoing</li>
+            <li>Confessional, autobiographical video essays built around the creator's real experiences</li>
+            <li>Developing a consistent editorial voice across the channel's entire content arc</li>
+          </ul>
+        </div>
+      </div>
+      <div class="exp-row">
+        <div class="exp-period">Jan 2026 — Present</div>
+        <div>
+          <div class="exp-role">Freelance Investigative Documentary Scriptwriter</div>
+          <div class="exp-org">YouTube and Digital Media, Remote</div>
+          <ul class="exp-pts">
+            <li>Production-ready scripts for documentary, investigative, ARG, and current affairs channels</li>
+            <li>Long-form scripts on geopolitics, banking fraud, immigration, and energy crises</li>
+            <li>Short-form reel scripts for social media creators and brand clients</li>
+          </ul>
+        </div>
+      </div>
+      <div class="exp-row">
+        <div class="exp-period">Oct 2025 — Present</div>
+        <div>
+          <div class="exp-role">Contributing Writer</div>
+          <div class="exp-org">News and Digital Publications</div>
+          <ul class="exp-pts">
+            <li>Investigative articles on geopolitics, energy crises, and financial fraud</li>
+            <li>Long-form essays on digital culture, personal reflection, and financial literacy</li>
+            <li>Research-driven news scripts for digital-first audiences</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="contact-section">
+  <div id="contact" class="wrap">
+    <div class="sec-head">
+      <span class="sec-eyebrow">Get In Touch</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="contact-grid">
+      <div>
+        <h2 class="contact-head">Let's build<br><em>something real.</em></h2>
+        <p class="contact-sub">Open to freelance projects, long-term channel partnerships, and ongoing collaborations. I work best with creators who want depth.</p>
+        <div class="for-label">Best suited for</div>
+        <ul class="for-list">
+          <li>Documentary channels covering geopolitics, economics, scams, infrastructure</li>
+          <li>Investigative creators who need sourced, argument-led scripts</li>
+          <li>Personal essay channels built around authentic experience</li>
+          <li>Video essayists covering culture, internet history, mystery</li>
+        </ul>
+      </div>
+      <div class="reveal">
+        <form id="contact-form" novalidate>
+          <div class="form-group">
+            <label for="fn">Name</label>
+            <input type="text" id="fn" name="name" required placeholder="Your name" autocomplete="name">
+          </div>
+          <div class="form-group">
+            <label for="fe">Email</label>
+            <input type="email" id="fe" name="email" required placeholder="your@email.com" autocomplete="email">
+          </div>
+          <div class="form-group">
+            <label for="ft">Project Type</label>
+            <select id="ft" name="project_type" required>
+              <option value="" disabled selected>Select a project type</option>
+              <option>Documentary Script</option>
+              <option>Personal Essay Script</option>
+              <option>Investigative Script</option>
+              <option>Short-Form Reel Script</option>
+              <option>Blog / Long-Form Essay</option>
+              <option>Podcast / Interview Script</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="fm">Message</label>
+            <textarea id="fm" name="message" rows="4" required placeholder="Tell me about your project: topic, audience size, timeline, anything useful."></textarea>
+          </div>
+          <button type="submit" class="form-submit" id="form-sub">Send Message</button>
+        </form>
+        <div id="fmsg-ok" class="form-msg"></div>
+        <div id="fmsg-err" class="form-msg error"></div>
+        <div class="c-links">
+          <a href="mailto:likhith200315@gmail.com" class="c-link">
+            <div>
+              <div class="c-link-lbl">Email</div>
+              <div class="c-link-val">likhith200315@gmail.com</div>
+            </div>
+            <span class="c-arrow">&#8594;</span>
+          </a>
+          <a href="tel:+919019103254" class="c-link">
+            <div>
+              <div class="c-link-lbl">Phone / WhatsApp</div>
+              <div class="c-link-val">+91 90191 03254</div>
+            </div>
+            <span class="c-arrow">&#8594;</span>
+          </a>
+          <a href="https://www.linkedin.com/in/likhith-kunder-91022a406" class="c-link" target="_blank" rel="noopener">
+            <div>
+              <div class="c-link-lbl">LinkedIn</div>
+              <div class="c-link-val">likhith-kunder-91022a406</div>
+            </div>
+            <span class="c-arrow">&#8594;</span>
+          </a>
+          <a href="https://likhithk15.github.io/likhith-portfolio/" class="c-link" target="_blank" rel="noopener">
+            <div>
+              <div class="c-link-lbl">Portfolio (GitHub)</div>
+              <div class="c-link-val">likhithk15.github.io</div>
+            </div>
+            <span class="c-arrow">&#8594;</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span class="f-copy">2026 Likhith D Kunder</span>
+  <div class="f-links">
+    <a href="mailto:likhith200315@gmail.com" class="f-link">Email</a>
+    <a href="https://www.linkedin.com/in/likhith-kunder-91022a406" class="f-link" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://wa.me/919019103254" class="f-link" target="_blank" rel="noopener">WhatsApp</a>
+    <button class="f-vcf" id="vcf-btn">Save Contact</button>
+  </div>
+  <span class="f-tag">Stories worth staying for.</span>
+</footer>
+
+<script>
+const nav = document.getElementById('main-nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal, .sec-head').forEach(el => obs.observe(el));
+
+document.querySelectorAll('.f-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const f = btn.dataset.filter;
+    document.querySelectorAll('.script-card').forEach(card => {
+      const cats = card.dataset.category || '';
+      if (f === 'all' || cats.includes(f)) {
+        card.classList.remove('hidden');
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+  });
+});
+
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', function(e) {
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      const top = target.getBoundingClientRect().top + window.scrollY - 75;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+  });
+});
+
+document.getElementById('contact-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const name = document.getElementById('fn').value.trim();
+  const email = document.getElementById('fe').value.trim();
+  const type = document.getElementById('ft').value;
+  const msg = document.getElementById('fm').value.trim();
+  const err = document.getElementById('fmsg-err');
+  const ok = document.getElementById('fmsg-ok');
+  err.classList.remove('show'); ok.classList.remove('show');
+  if (!name || !email || !type || !msg) {
+    err.textContent = 'Please fill in all fields before sending.';
+    err.classList.add('show'); return;
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    err.textContent = 'Please enter a valid email address.';
+    err.classList.add('show'); return;
+  }
+  const sub = encodeURIComponent('Portfolio Enquiry: ' + type + ' from ' + name);
+  const body = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\nProject Type: ' + type + '\n\nMessage:\n' + msg);
+  window.location.href = 'mailto:likhith200315@gmail.com?subject=' + sub + '&body=' + body;
+  const btn = document.getElementById('form-sub');
+  btn.textContent = 'Opening mail client...';
+  btn.disabled = true;
+  setTimeout(() => {
+    document.getElementById('contact-form').style.display = 'none';
+    ok.innerHTML = 'Your mail client should have opened with the message pre-filled.<br><br>If not, email directly: <a href="mailto:likhith200315@gmail.com" style="color:var(--red2)">likhith200315@gmail.com</a><br><em>I respond within 48 hours.</em>';
+    ok.classList.add('show');
+  }, 800);
+});
+
+document.getElementById('vcf-btn').addEventListener('click', function() {
+  const vcf = ['BEGIN:VCARD','VERSION:3.0','FN:Likhith D Kunder','N:Kunder;Likhith;D;;','TITLE:Documentary Scriptwriter','EMAIL;TYPE=INTERNET:likhith200315@gmail.com','TEL;TYPE=CELL:+919019103254','URL:https://likhithk15.github.io/likhith-portfolio/','END:VCARD'].join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([vcf], { type: 'text/vcard' }));
+  a.download = 'Likhith_D_Kunder.vcf';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  this.textContent = 'Saved';
+  setTimeout(() => { this.textContent = 'Save Contact'; }, 3000);
+});
+</script>
+</body>
+</html>
